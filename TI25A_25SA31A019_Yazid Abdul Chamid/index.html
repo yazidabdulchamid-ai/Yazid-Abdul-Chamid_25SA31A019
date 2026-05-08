@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Manajemen Tugas</title>
+
+  <!-- CSS Framework: Bootstrap 5 (CPMK058) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- CSS3 Custom (CPMK058) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER — HTML5 Semantic -->
+  <header>
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <h1><i class="bi bi-check2-square me-2"></i>TaskFlow</h1>
+          <p>Startup Manajemen Tugas Pribadi — UTS Pemrograman Web</p>
+        </div>
+        <div class="text-end d-flex align-items-center gap-3">
+          <div>
+            <div class="fs-5 fw-bold">Total Tugas: <span class="badge-count" id="totalBadge">0</span></div>
+            <div class="text-white-50 small" id="currentDate"></div>
+          </div>
+          <button id="darkToggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+            <i class="bi bi-moon-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN — HTML5 Semantic -->
+  <main>
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- KOLOM KIRI: Form Input -->
+        <div class="col-lg-4">
+          <div class="form-card">
+            <h5 id="formTitle"><i class="bi bi-plus-circle me-1"></i>Tambah Tugas</h5>
+
+            <!-- Input tersembunyi mode edit -->
+            <input type="hidden" id="editId" value="" />
+
+            <!-- SEQUENCE 1: Nama Tugas -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="inputNama">Nama Tugas <span class="text-danger">*</span></label>
+              <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Belajar JavaScript" maxlength="80" />
+            </div>
+
+            <!-- SEQUENCE 2: Deskripsi -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="inputDesk">Deskripsi</label>
+              <textarea id="inputDesk" class="form-control" rows="2" placeholder="Keterangan singkat..." maxlength="200"></textarea>
+            </div>
+
+            <!-- SEQUENCE 3: Prioritas -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="inputPrioritas">Prioritas <span class="text-danger">*</span></label>
+              <select id="inputPrioritas" class="form-select">
+                <option value="">-- Pilih Prioritas --</option>
+                <option value="tinggi">🔴 Tinggi</option>
+                <option value="sedang">🟡 Sedang</option>
+                <option value="rendah">🟢 Rendah</option>
+              </select>
+            </div>
+
+            <!-- SEQUENCE 4: Deadline -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="inputDeadline">Deadline</label>
+              <input type="date" id="inputDeadline" class="form-control" />
+            </div>
+
+            <!-- SEQUENCE 5: Kategori -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="inputKategori">Kategori</label>
+              <select id="inputKategori" class="form-select">
+                <option value="Umum">📁 Umum</option>
+                <option value="Kuliah">🎓 Kuliah</option>
+                <option value="Pribadi">👤 Pribadi</option>
+                <option value="Kerja">💼 Kerja</option>
+                <option value="Belanja">🛒 Belanja</option>
+              </select>
+            </div>
+
+            <!-- Tombol Aksi Form -->
+            <div class="d-flex gap-2">
+              <button class="btn-primary-custom flex-grow-1" onclick="simpanData()">
+                <i class="bi bi-save me-1"></i><span id="btnLabel">Simpan Tugas</span>
+              </button>
+              <button class="btn-secondary-custom" onclick="resetForm()" title="Reset Form">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Statistik Prioritas -->
+          <div class="form-card mt-3">
+            <h6 class="fw-bold mb-2"><i class="bi bi-bar-chart me-1"></i>Statistik</h6>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge-tinggi" style="padding:.3rem .7rem;border-radius:8px;font-size:.8rem;font-weight:600">
+                🔴 Tinggi: <b id="statTinggi">0</b>
+              </span>
+              <span class="badge-sedang" style="padding:.3rem .7rem;border-radius:8px;font-size:.8rem;font-weight:600">
+                🟡 Sedang: <b id="statSedang">0</b>
+              </span>
+              <span class="badge-rendah" style="padding:.3rem .7rem;border-radius:8px;font-size:.8rem;font-weight:600">
+                🟢 Rendah: <b id="statRendah">0</b>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Daftar Tugas -->
+        <div class="col-lg-8">
+
+          <!-- Progress Bar -->
+          <div class="progress-wrapper mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-semibold small">Progress</span>
+              <span class="small text-muted" id="progressLabel">0 dari 0 tugas selesai (0%)</span>
+            </div>
+            <div class="progress" style="height:12px;border-radius:6px;">
+              <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+                role="progressbar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <!-- Toolbar: Sort, Laporan, Ekspor, Impor -->
+          <div class="toolbar-lanjutan mb-3">
+            <span class="small fw-bold me-1 text-muted">Urutkan:</span>
+            <button class="btn-tool" onclick="sortData('prioritas')"><i class="bi bi-sort-down"></i><span>Prioritas</span></button>
+            <button class="btn-tool" onclick="sortData('deadline')"><i class="bi bi-calendar"></i><span>Deadline</span></button>
+            <button class="btn-tool" onclick="sortData('nama')"><i class="bi bi-sort-alpha-down"></i><span>Nama</span></button>
+            <button class="btn-tool" onclick="sortData('terbaru')"><i class="bi bi-clock-history"></i><span>Terbaru</span></button>
+            <div class="ms-auto d-flex gap-2 flex-wrap">
+              <button class="btn-tool" onclick="tampilLaporan()"><i class="bi bi-bar-chart-fill"></i><span>Laporan</span></button>
+              <button class="btn-tool success" onclick="eksporCSV()"><i class="bi bi-file-earmark-spreadsheet"></i><span>CSV</span></button>
+              <button class="btn-tool success" onclick="eksporJSON()"><i class="bi bi-download"></i><span>JSON</span></button>
+              <label class="btn-tool" style="cursor:pointer;margin:0" title="Impor JSON">
+                <i class="bi bi-upload"></i><span>Impor</span>
+                <input type="file" accept=".json" onchange="imporJSON(event)" style="display:none" />
+              </label>
+              <button class="btn-tool danger" onclick="hapusSemua()"><i class="bi bi-trash3"></i><span>Hapus Semua</span></button>
+            </div>
+          </div>
+
+          <!-- Search & Filter — PERCABANGAN real-time -->
+          <div class="controls-bar mb-3 d-flex flex-wrap gap-2 align-items-center">
+            <div class="flex-grow-1">
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                  <i class="bi bi-search text-muted"></i>
+                </span>
+                <input type="text" id="searchInput" class="form-control border-start-0"
+                  placeholder="Cari tugas..." oninput="tampilkanData()" />
+              </div>
+            </div>
+            <select id="filterPrioritas" class="form-select" style="max-width:160px" onchange="tampilkanData()">
+              <option value="">Semua Prioritas</option>
+              <option value="tinggi">🔴 Tinggi</option>
+              <option value="sedang">🟡 Sedang</option>
+              <option value="rendah">🟢 Rendah</option>
+            </select>
+            <select id="filterStatus" class="form-select" style="max-width:150px" onchange="tampilkanData()">
+              <option value="">Semua Status</option>
+              <option value="aktif">Aktif</option>
+              <option value="selesai">Selesai</option>
+            </select>
+            <select id="filterKategori" class="form-select" style="max-width:150px" onchange="tampilkanData()">
+              <option value="">Semua Kategori</option>
+              <option value="Kuliah">🎓 Kuliah</option>
+              <option value="Pribadi">👤 Pribadi</option>
+              <option value="Kerja">💼 Kerja</option>
+              <option value="Belanja">🛒 Belanja</option>
+              <option value="Umum">📁 Umum</option>
+            </select>
+          </div>
+
+          <!-- Daftar Tugas — diisi dinamis oleh script.js -->
+          <div id="listTugas"></div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="d-none">
+            <i class="bi bi-inbox"></i>
+            <p class="mt-2 fw-semibold">Belum ada tugas</p>
+            <p class="small">Tambahkan tugas pertama Anda!</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL LAPORAN -->
+  <div class="modal fade" id="modalLaporan" tabindex="-1" aria-labelledby="modalLaporanLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="modalLaporanLabel">
+            <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Laporan &amp; Statistik
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div id="laporanIsi"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-tool success" onclick="eksporCSV()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Ekspor CSV</button>
+          <button class="btn-tool success" onclick="eksporJSON()"><i class="bi bi-download me-1"></i>Ekspor JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER — HTML5 Semantic -->
+  <footer>
+    <div class="container">
+      <p class="mb-0">
+        TaskFlow &copy; 2026 — Dibuat untuk UTS Pemrograman Web | Universitas Amikom Purwokerto | Di buat oleh Yazid 'Abdul Chamid | 25SA31A019
+      </p>
+    </div>
+  </footer>
+
+  <!-- Container Toast Notifikasi -->
+  <div id="toastContainer"></div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script Utama (CPMK0413, CPMK042) -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,423 @@
+/* ════════════════════════════════════════════════════════════
+   style.css — TaskFlow Manajemen Tugas
+   UTS Pemrograman Web | Universitas Amikom Purwokerto
+   CPMK058 — HTML5, CSS3, Bootstrap, Responsif
+════════════════════════════════════════════════════════════ */
+
+/* ─── Variabel Warna ─── */
+:root {
+  --primary:   #ff0000;
+  --primary-d: #0000ff;
+  --accent:    #06b6d4;
+  --success:   #10b981;
+  --danger:    #ef4444;
+  --warning:   #f59e0b;
+  --bg:        #f1f5f9;
+  --card-bg:   #ffffff;
+  --text:      #1e293b;
+  --muted:     #64748b;
+}
+
+/* ─── Reset & Base ─── */
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════
+   HEADER
+══════════════════════════════════ */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-d));
+  color: #fff;
+  padding: 1.5rem 0;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, .35);
+}
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+header p {
+  font-size: .9rem;
+  opacity: .85;
+  margin: 0;
+}
+.badge-count {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50px;
+  padding: .1rem .6rem;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+/* ─── DARK TOGGLE ─── */
+#darkToggle {
+  background: rgba(255, 255, 255, .15);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: .4rem .75rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+#darkToggle:hover { background: rgba(255, 255, 255, .28); }
+
+/* ══════════════════════════════════
+   MAIN
+══════════════════════════════════ */
+main { padding: 2rem 0; }
+
+/* ══════════════════════════════════
+   FORM CARD
+══════════════════════════════════ */
+.form-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, .08);
+  padding: 1.5rem;
+}
+.form-card h5 {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+}
+
+/* Tombol Simpan */
+.btn-primary-custom {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: .55rem 1.4rem;
+  font-weight: 600;
+  transition: background .2s, transform .1s;
+  cursor: pointer;
+}
+.btn-primary-custom:hover  { background: var(--primary-d); }
+.btn-primary-custom:active { transform: scale(.97); }
+
+/* Tombol Reset */
+.btn-secondary-custom {
+  background: #e2e8f0;
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  padding: .55rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════
+   SEARCH & FILTER BAR
+══════════════════════════════════ */
+.controls-bar {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  padding: 1rem 1.25rem;
+}
+
+/* ══════════════════════════════════
+   TASK CARD
+══════════════════════════════════ */
+.task-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .07);
+  padding: 1.1rem 1.25rem;
+  transition: transform .18s, box-shadow .18s;
+  border-left: 5px solid var(--primary);
+  position: relative;
+  animation: fadeInUp .22s ease both;
+}
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .11);
+}
+
+/* Border warna sesuai prioritas */
+.task-card.priority-tinggi { border-left-color: var(--danger);  }
+.task-card.priority-sedang { border-left-color: var(--warning); }
+.task-card.priority-rendah { border-left-color: var(--success); }
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: .2rem;
+}
+.task-title.selesai {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.task-desc {
+  font-size: .875rem;
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+.task-meta span {
+  font-size: .75rem;
+  padding: .18rem .55rem;
+  border-radius: 50px;
+  font-weight: 600;
+}
+.task-date { font-size: .75rem; color: var(--muted); }
+
+/* ── Badge Prioritas ── */
+.badge-tinggi { background: #fee2e2; color: #b91c1c; }
+.badge-sedang { background: #fef3c7; color: #92400e; }
+.badge-rendah { background: #d1fae5; color: #065f46; }
+.badge-status { background: #e0e7ff; color: #3730a3; }
+
+/* ── Badge Kategori ── */
+.badge-kategori {
+  background: #f0f9ff;
+  color: #0369a1;
+  padding: .15rem .5rem;
+  border-radius: 50px;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+/* ── Warna Deadline ── */
+.deadline-lewat { color: var(--danger)  !important; font-weight: 700; }
+.deadline-dekat { color: var(--warning) !important; font-weight: 700; }
+.deadline-aman  { color: var(--success) !important; }
+
+/* ── Action Buttons di Card ── */
+.btn-edit {
+  background: #e0e7ff;
+  color: var(--primary);
+  border: none;
+  border-radius: 7px;
+  padding: .3rem .75rem;
+  font-size: .8rem;
+  font-weight: 600;
+  transition: background .15s;
+  cursor: pointer;
+}
+.btn-edit:hover { background: #c7d2fe; }
+
+.btn-hapus {
+  background: #fee2e2;
+  color: var(--danger);
+  border: none;
+  border-radius: 7px;
+  padding: .3rem .75rem;
+  font-size: .8rem;
+  font-weight: 600;
+  transition: background .15s;
+  cursor: pointer;
+}
+.btn-hapus:hover { background: #fecaca; }
+
+.btn-done {
+  background: #d1fae5;
+  color: #065f46;
+  border: none;
+  border-radius: 7px;
+  padding: .3rem .75rem;
+  font-size: .8rem;
+  font-weight: 600;
+  transition: background .15s;
+  cursor: pointer;
+}
+.btn-done:hover { background: #a7f3d0; }
+
+/* ══════════════════════════════════
+   SCROLL DAFTAR TUGAS
+══════════════════════════════════ */
+#listTugas {
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#listTugas::-webkit-scrollbar       { width: 5px; }
+#listTugas::-webkit-scrollbar-track { background: transparent; }
+#listTugas::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+/* ══════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════ */
+#emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+}
+#emptyState i {
+  font-size: 3.5rem;
+  opacity: .35;
+}
+
+/* ══════════════════════════════════
+   TOAST NOTIFIKASI
+══════════════════════════════════ */
+#toastContainer {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.toast-notif {
+  background: #1e293b;
+  color: #fff;
+  border-radius: 10px;
+  padding: .75rem 1.1rem;
+  font-size: .875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .25);
+  animation: slideIn .3s ease;
+  max-width: 280px;
+}
+.toast-notif.toast-sukses { border-left: 4px solid var(--success); }
+.toast-notif.toast-error  { border-left: 4px solid var(--danger);  }
+.toast-notif.toast-info   { border-left: 4px solid var(--accent);  }
+
+/* ══════════════════════════════════
+   TOOLBAR LANJUTAN
+══════════════════════════════════ */
+.toolbar-lanjutan {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  padding: .75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.btn-tool {
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .38rem .85rem;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+.btn-tool:hover         { border-color: var(--primary); color: var(--primary); }
+.btn-tool.danger        { border-color: var(--danger);  color: var(--danger);  }
+.btn-tool.danger:hover  { background: #fee2e2; }
+.btn-tool.success       { border-color: var(--success); color: var(--success); }
+.btn-tool.success:hover { background: #d1fae5; }
+
+/* ══════════════════════════════════
+   PROGRESS BAR WRAPPER
+══════════════════════════════════ */
+.progress-wrapper {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  padding: .85rem 1.25rem;
+}
+
+/* ══════════════════════════════════
+   MODAL LAPORAN
+══════════════════════════════════ */
+.laporan-stat-card {
+  background: var(--bg);
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.laporan-stat-angka {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.laporan-stat-label {
+  font-size: .78rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: .25rem;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer {
+  background: var(--primary-d);
+  color: rgba(255, 255, 255, .75);
+  text-align: center;
+  padding: 1rem;
+  font-size: .82rem;
+}
+
+/* ══════════════════════════════════
+   ANIMASI
+══════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ══════════════════════════════════
+   DARK MODE
+══════════════════════════════════ */
+body.dark-mode {
+  --bg:      #0f172a;
+  --card-bg: #1e293b;
+  --text:    #e2e8f0;
+  --muted:   #94a3b8;
+}
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode .input-group-text {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+body.dark-mode .form-control::placeholder { color: #64748b; }
+body.dark-mode .controls-bar,
+body.dark-mode .form-card                { border: 1px solid #334155; }
+body.dark-mode .badge-tinggi             { background: #4c0519; color: #fca5a5; }
+body.dark-mode .badge-sedang             { background: #451a03; color: #fcd34d; }
+body.dark-mode .badge-rendah             { background: #052e16; color: #86efac; }
+body.dark-mode .badge-status             { background: #1e1b4b; color: #a5b4fc; }
+body.dark-mode .badge-kategori           { background: #0c1a2e; color: #7dd3fc; }
+body.dark-mode .btn-secondary-custom     { background: #334155; color: #e2e8f0; }
+body.dark-mode .btn-edit                 { background: #1e1b4b; color: #a5b4fc; }
+body.dark-mode .btn-hapus                { background: #4c0519; color: #fca5a5; }
+body.dark-mode .btn-done                 { background: #052e16; color: #86efac; }
+body.dark-mode .btn-tool                 { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark-mode #emptyState               { color: #475569; }
+body.dark-mode .modal-content            { background: #1e293b; color: #e2e8f0; }
+body.dark-mode .modal-header             { border-color: #334155; }
+body.dark-mode .laporan-stat-card        { background: #0f172a; }
+
+/* ══════════════════════════════════
+   RESPONSIF (Mobile)
+══════════════════════════════════ */
+@media (max-width: 576px) {
+  header h1          { font-size: 1.4rem; }
+  .form-card         { padding: 1rem; }
+  .task-card         { padding: .9rem 1rem; }
+  .btn-tool span     { display: none; }
+  #listTugas         { max-height: none; }
+}
